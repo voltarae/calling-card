@@ -61,6 +61,13 @@ legend{font-family:var(--head);font-size:1.3rem;letter-spacing:.03em;margin-bott
 .swatch span{display:block;width:100%;height:100%;border:3px solid var(--ink)}
 .swatch input:checked + span{outline:4px solid var(--ink);outline-offset:3px}
 .swatch input:focus-visible + span{outline:4px solid var(--volt);outline-offset:3px}
+.marks{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border:3px solid var(--ink);background:#fff;font-family:var(--type);font-size:1rem;font-weight:700;letter-spacing:0;cursor:pointer}
+.pick input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.pick svg{width:auto;height:26px}
+.pick:has(input:checked){outline:4px solid var(--ink);outline-offset:2px}
+.pick:has(input:focus-visible){outline:4px solid var(--volt);outline-offset:2px}
+#emoji{width:5.5rem;min-height:52px;border:3px solid var(--ink);background:#fff;padding:0 10px;font-size:1.6rem;text-align:center}
 .own{display:flex;align-items:center;gap:8px;font-family:var(--type);font-size:1rem;font-weight:700;letter-spacing:0}
 .own input{width:52px;height:52px;border:3px solid var(--ink);padding:2px;background:#fff}
 .note{font-size:.9rem;color:var(--gray);margin:12px 0 0;max-width:52ch}
@@ -92,11 +99,21 @@ footer{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-betw
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1rem;font-weight:700;z-index:30;max-width:calc(100% - 32px)}
 @media (max-width:620px){.fields{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
 </style>
+<style>/* wordmark: VOLTA RAE in the big logo's lettering, outline bolt in the middle (top left of every page) */
+.top .mark.wordmark{display:block;height:3.4rem;width:auto;color:var(--ink,#0d0d0d)}
+.wordmark path,.wordmark rect{fill:none;stroke:currentColor;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.wordmark .wm-letters *{stroke-width:2px}
+.wordmark .wm-bolt{stroke-width:2.4px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:8;transform-box:fill-box;transform-origin:center}
+.brand:hover .mark.wordmark{transform:none}
+.brand:hover .wordmark .wm-bolt{transform:rotate(-6deg)}
+@media (prefers-reduced-motion:no-preference){.wordmark .wm-bolt{transition:transform .2s}}
+@media (max-width:600px){.top .mark.wordmark{height:2.1rem}.wordmark .wm-letters *{stroke-width:1.5px}.wordmark .wm-bolt{stroke-width:1.6px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="https://voltarae.com/" aria-label="Volta Rae, home"><svg viewBox="0 0 64 64" role="img" aria-label="Volta Rae"><path d="M47 2.5 L15 39 L31.5 37 L16 62 L50 24 L33.5 26 Z" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+    <a class="brand" href="https://voltarae.com/" aria-label="Volta Rae, home"><svg class="mark wordmark" viewBox="8 0 636 210" role="img" aria-label="Volta Rae"><path class="wm-bolt" d="M404 7.5 L341 99 L371 96 L326 202.5 L396 78.5 L367.5 80 Z" pathLength="1"/><g class="wm-letters"><path d="M17.5 41 L27.5 41 L56 136 L47 136 Z" pathLength="1"/><path d="M76 41 L47 136" pathLength="1"/><rect x="84" y="40.5" width="62" height="95.5" rx="31" pathLength="1"/><path d="M161 41 L161 136 L221.5 136" pathLength="1"/><path d="M216 41 L274 41 M245 41 L245 136" pathLength="1"/><path d="M270 136 L299 41 L328.5 136 M281 98.5 L317 98.5" pathLength="1"/><path d="M422.5 41 L434 41 L434 136 L422.5 136 Z" pathLength="1"/><path d="M422.5 41 L452 41 A28.5 28.5 0 0 1 452 98 L434 98" pathLength="1"/><path d="M424 42 L481 136" pathLength="1"/><path d="M497.5 136 L527.5 41 L557.5 136 M509 98.5 L546 98.5" pathLength="1"/><path d="M634 41 L575 41 L575 136 L634 136 M575 79 L604 79" pathLength="1"/></g></svg></a>
     <nav class="top-links" aria-label="Main"><a href="#make">Make yours</a><a href="#code">Get the code</a><a href="https://voltarae.com/">voltarae.com</a></nav>
   </header>
 </div>
@@ -136,6 +153,16 @@ footer{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-betw
           <label class="own">Your own <input type="color" id="own" value="#6fb3c0" aria-label="Pick your own button color"></label>
         </div>
       </fieldset>
+      <fieldset>
+        <legend>Picture in your QR code</legend>
+        <div class="marks">
+          <label class="pick"><input type="radio" name="mark" value="" checked> None</label>
+          <label class="pick"><input type="radio" name="mark" value="bolt"> <svg viewBox="320 0 92 210" aria-hidden="true" focusable="false"><path d="M404 7.5 L341 99 L371 96 L326 202.5 L396 78.5 L367.5 80 Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="miter"/></svg> Lightning bolt</label>
+          <label class="pick"><input type="radio" name="mark" value="emoji"> An emoji</label>
+          <input type="text" id="emoji" maxlength="16" placeholder="🎬" aria-label="Your emoji for the QR code" autocomplete="off">
+        </div>
+        <p class="note">The code still scans with a picture in the middle.</p>
+      </fieldset>
       <div class="row" style="margin-top:28px">
         <button class="btn fill" type="button" id="dl">Download my card</button>
         <button class="btn" type="button" id="vcf">Download contact file</button>
@@ -152,7 +179,7 @@ footer{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-betw
     <h2>What your card does</h2>
     <div class="grid">
       <div class="box"><h3>Add to Contacts</h3><p>One tap saves your name, number, email, Instagram and website to their phone.</p></div>
-      <div class="box"><h3>QR code</h3><p>Tap it to fill the screen, and they scan you right off your phone.</p></div>
+      <div class="box"><h3>QR code</h3><p>Tap it to fill the screen, and they scan you right off your phone. Put a lightning bolt or your own emoji in the middle.</p></div>
       <div class="box"><h3>Text me</h3><p>Opens their messages with your number already in.</p></div>
       <div class="box"><h3>Share my card</h3><p>Sends your contact through any app on their phone.</p></div>
       <div class="box"><h3>Kept from bots</h3><p>Your number and email aren’t written in the page as plain text.</p></div>
@@ -1909,14 +1936,33 @@ var qrcode = function() {
     return L.join("\r\n") + (short ? "" : "\r\n");
   }
 
-  /** A QR code drawn in round dots, with solid corner eyes every camera reads. */
-  function qrSvg(text) {
+  /** Volta Rae's lightning bolt, the one in the middle of her logo (78 × 195 units, from 326, 7.5). */
+  var BOLT = "M404 7.5 L341 99 L371 96 L326 202.5 L396 78.5 L367.5 80 Z";
+
+  /** What goes in the middle of the QR code: "bolt", one emoji (or a short word), or "" for none. */
+  function qrMark(v) {
+    v = String(v == null ? "" : v).trim();
+    if (!v || v === "none") return "";
+    if (v === "bolt") return "bolt";
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      var it = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(v)[Symbol.iterator](), first = it.next();
+      return first.done ? "" : first.value.segment;
+    }
+    return Array.from(v).slice(0, 2).join("");
+  }
+
+  /** A QR code drawn in round dots, with solid corner eyes every camera reads. With a mark, a picture sits in the
+      middle: the code then uses the highest error correction (H), so it still scans with the middle covered. */
+  function qrSvg(text, mark) {
+    mark = qrMark(mark);
     qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
-    var q = qrcode(0, "M"); q.addData(text); q.make();
+    var q = qrcode(0, mark ? "H" : "M"); q.addData(text); q.make();
     var n = q.getModuleCount(), m = 2, size = n + m * 2, o = [];
+    var k = 0, lo = 0, hi = -1;
+    if (mark) { k = Math.round(n * 0.26); if (k % 2 !== n % 2) k++; lo = (n - k) / 2; hi = lo + k - 1; }
     function inEye(r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); }
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
-      if (inEye(r, c) || !q.isDark(r, c)) continue;
+      if (inEye(r, c) || !q.isDark(r, c) || (r >= lo && r <= hi && c >= lo && c <= hi)) continue;
       o.push('<circle cx="' + (c + m + .5) + '" cy="' + (r + m + .5) + '" r=".46"/>');
     }
     [[0, 0], [0, n - 7], [n - 7, 0]].forEach(function (e) {
@@ -1925,7 +1971,18 @@ var qrcode = function() {
       o.push('<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" rx=".4" fill="#fff"/>');
       o.push('<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" rx=".3"/>');
     });
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="QR code"><rect width="' + size + '" height="' + size + '" fill="#fff"/><g fill="#0d0d0d">' + o.join("") + "</g></svg>";
+    var mid = "";
+    if (mark) {
+      var x0 = lo + m, w = k;
+      mid = '<rect x="' + (x0 + .25) + '" y="' + (x0 + .25) + '" width="' + (w - .5) + '" height="' + (w - .5) + '" rx="' + (w * .18) + '" fill="#fff" stroke="#0d0d0d" stroke-width=".35"/>';
+      if (mark === "bolt") {
+        var sc = (w * .74) / 195, tx = x0 + (w - 78 * sc) / 2 - 326 * sc, ty = x0 + (w - 195 * sc) / 2 - 7.5 * sc;
+        mid += '<path d="' + BOLT + '" transform="translate(' + tx + " " + ty + ") scale(" + sc + ')" fill="#fff" stroke="#0d0d0d" stroke-width="' + (0.42 / sc) + '" stroke-linejoin="miter" stroke-miterlimit="8"/>';
+      } else {
+        mid += '<text x="' + (x0 + w / 2) + '" y="' + (x0 + w / 2) + '" font-size="' + (w * .62) + '" text-anchor="middle" dominant-baseline="central">' + esc(mark) + "</text>";
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="QR code"><rect width="' + size + '" height="' + size + '" fill="#fff"/><g fill="#0d0d0d">' + o.join("") + "</g>" + mid + "</svg>";
   }
 
   function addStyle() {
@@ -1970,7 +2027,7 @@ var qrcode = function() {
         '<div class="cc-big" hidden role="dialog" aria-modal="true" aria-label="QR code, full screen"><div class="cc-qr cc-bigqr"></div><p>Scan to save my contact</p><button type="button" class="cc-close">Done</button></div>' +
         '<div class="cc-toast" role="status" hidden></div></div>';
       var q = root.querySelector.bind(root);
-      var svg = qrSvg(ready ? vcard(D, true) : (D.page || (typeof location !== "undefined" ? location.href : "https://voltarae.com/calling-card/")));
+      var svg = qrSvg(ready ? vcard(D, true) : (D.page || (typeof location !== "undefined" ? location.href : "https://voltarae.com/calling-card/")), D.mark);
       q(".cc-scan .cc-qr").innerHTML = svg; q(".cc-bigqr").innerHTML = svg;
       if (opts.preview) return;
       var add = q(".cc-add");
@@ -2009,7 +2066,7 @@ var qrcode = function() {
   function hide(s) { return btoa(unescape(encodeURIComponent(String(s || "").split("").reverse().join("")))); }
   function unhide(s) { try { return decodeURIComponent(escape(atob(String(s || "")))).split("").reverse().join(""); } catch (e) { return ""; } }
 
-  var api = { render: render, vcard: vcard, qrSvg: qrSvg, tel: tel, hide: hide, unhide: unhide, css: CSS };
+  var api = { render: render, vcard: vcard, qrSvg: qrSvg, qrMark: qrMark, tel: tel, hide: hide, unhide: unhide, css: CSS };
   if (typeof window !== "undefined") window.CallingCard = api;
 })();
 </script>
@@ -2019,7 +2076,7 @@ var qrcode = function() {
   var KEY = "calling-card-form-v1";
   var f = document.getElementById("f"), $ = function (id) { return document.getElementById(id); };
 
-  CallingCard.render($("demo"), { name: "Volta Rae", role: "Filmmaker", company: "Volta Rae Films", phone: "", email: "", instagram: "voltaraefilms", website: "voltarae.com" }, { preview: true, credit: false });
+  CallingCard.render($("demo"), { name: "Volta Rae", role: "Filmmaker", company: "Volta Rae Films", phone: "", email: "", instagram: "voltaraefilms", website: "voltarae.com", mark: "bolt" }, { preview: true, credit: false });
 
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
@@ -2028,20 +2085,26 @@ var qrcode = function() {
     var r = f.querySelector('input[name=color][value="' + saved.color + '"]');
     if (r) r.checked = true; else { $("own").value = saved.color; f.querySelectorAll("input[name=color]").forEach(function (x) { x.checked = false; }); }
   }
+  if (saved.mark) {
+    if (saved.mark === "bolt") f.querySelector("input[name=mark][value=bolt]").checked = true;
+    else { $("emoji").value = saved.mark; f.querySelector("input[name=mark][value=emoji]").checked = true; }
+  }
 
   function data() {
     var c = f.querySelector("input[name=color]:checked");
-    var d = { color: c ? c.value : $("own").value };
+    var mk = f.querySelector("input[name=mark]:checked"), mv = mk ? mk.value : "";
+    var d = { color: c ? c.value : $("own").value, mark: CallingCard.qrMark(mv === "emoji" ? $("emoji").value : mv) };
     ["name", "role", "company", "phone", "email", "instagram", "website"].forEach(function (k) { d[k] = f.elements[k].value.trim(); });
     return d;
   }
   var pv = CallingCard.render($("pv"), {}, { preview: true });
   function update() {
     var d = data();
-    pv.set({ name: d.name || "Your Name", role: d.role, company: d.company, phone: d.phone, email: d.email, instagram: d.instagram, website: d.website, color: d.color });
+    pv.set({ name: d.name || "Your Name", role: d.role, company: d.company, phone: d.phone, email: d.email, instagram: d.instagram, website: d.website, color: d.color, mark: d.mark });
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
   }
   f.addEventListener("input", update);
+  $("emoji").addEventListener("input", function () { f.querySelector("input[name=mark][value=emoji]").checked = true; update(); });
   $("own").addEventListener("input", function () { f.querySelectorAll("input[name=color]").forEach(function (x) { x.checked = false; }); update(); });
   update();
 
@@ -2057,7 +2120,7 @@ var qrcode = function() {
   /** The person's own card: one web page file with the CallingCard script inside, nothing loaded from elsewhere. */
   function cardFile(d) {
     var lib = $("cc-lib").textContent;
-    var D = { name: d.name, role: d.role, company: d.company, instagram: d.instagram, website: d.website, color: d.color, p: CallingCard.hide(d.phone), e: CallingCard.hide(d.email) };
+    var D = { name: d.name, role: d.role, company: d.company, instagram: d.instagram, website: d.website, color: d.color, mark: d.mark, p: CallingCard.hide(d.phone), e: CallingCard.hide(d.email) };
     var json = JSON.stringify(D).replace(/</g, "\\u003c");
     var title = esc(d.name) + (d.role ? " · " + esc(d.role) : "");
     return "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n" +

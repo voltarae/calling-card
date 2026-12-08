@@ -9,7 +9,7 @@ A free, open-source contact card page by [Volta Rae](https://voltarae.com). It's
 ## What your card does
 
 - **Add to Contacts.** One tap saves your name, number, email, Instagram and website to their phone.
-- **QR code.** Tap it to fill the screen, and they scan you right off your phone.
+- **QR code.** Tap it to fill the screen, and they scan you right off your phone. Put a lightning bolt or your own emoji in the middle: the code switches to its strongest error correction, so it still scans.
 - **Text me.** Opens their messages with your number already in.
 - **Share my card.** Sends your contact through any app on their phone.
 - **Kept from bots.** Your number and email aren't written in the page as plain text.
@@ -49,7 +49,8 @@ The same script runs in two other places, and the copies stay identical: the mak
 <script>
   CallingCard.render(document.getElementById("card"), {
     name: "Your Name", role: "Gaffer", company: "", phone: "555 010 0100",
-    email: "you@example.com", instagram: "yourhandle", website: "yoursite.com", color: "#0d0d0d"
+    email: "you@example.com", instagram: "yourhandle", website: "yoursite.com", color: "#0d0d0d",
+    mark: "bolt"   // the picture in the QR code: "bolt", an emoji such as "🎬", or leave it out
   });
 </script>
 ```
