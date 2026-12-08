@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Volta Rae</title>
+  <style>path{stroke:#0d0d0d}@media (prefers-color-scheme:dark){path{stroke:#ffffff}}</style>
+  <path d="M47 2.5 L15 39 L31.5 37 L16 62 L50 24 L33.5 26 Z" fill="none" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="8"/>
+</svg>

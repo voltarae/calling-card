@@ -1,0 +1,8 @@
+/* The Studio's typefaces, kept on voltarae.com itself so pages load nothing
+   from other sites (Safari's privacy protections leave them alone).
+   Bebas Neue and Courier Prime: SIL Open Font License 1.1. */
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(courier-prime-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:italic;font-weight:400;font-display:swap;src:url(courier-prime-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(courier-prime-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:italic;font-weight:700;font-display:swap;src:url(courier-prime-latin-700-italic.woff2) format('woff2')}
