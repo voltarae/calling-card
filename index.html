@@ -85,7 +85,6 @@ legend{font-family:var(--head);font-size:1.3rem;letter-spacing:.03em;margin-bott
 .code .btn.fill{background:var(--volt);border-color:var(--volt);color:var(--ink)}
 .code .btn:hover{background:#fff;color:var(--ink)}
 .code small{color:#d0d0d0;font-size:.9rem}
-.soon{display:flex;align-items:center;justify-content:center;min-height:56px;border:4px dashed #8a8a8a;color:#d0d0d0;font-weight:700;text-align:center;padding:8px 12px}
 footer{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.95rem}
 .top-links{display:flex;flex-wrap:wrap;gap:4px 8px;font-family:var(--head);font-size:1.45rem;letter-spacing:.05em;line-height:1}
 .top-links a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.3rem .7rem .15rem;border:2px solid transparent;text-decoration:none}
@@ -177,7 +176,7 @@ footer{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-betw
       <p><small>QR code generator by Kazuhiko Arase, MIT License.</small></p>
     </div>
     <div class="side">
-      <p class="soon" id="repo">Code on GitHub: coming soon</p>
+      <a class="btn fill" id="repo" href="https://github.com/voltarae/calling-card" target="_blank" rel="noopener">Code on GitHub ↗</a>
       <a class="btn" href="https://github.com/voltarae/volta-theme" target="_blank" rel="noopener">Volta’s Theme on GitHub ↗</a>
       <a class="btn" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">Read the license ↗</a>
     </div>
@@ -2017,10 +2016,8 @@ var qrcode = function() {
 <script>
 (function () {
   "use strict";
-  var REPO = "https://github.com/voltarae/calling-card";   // the Calling Card repository on GitHub
   var KEY = "calling-card-form-v1";
   var f = document.getElementById("f"), $ = function (id) { return document.getElementById(id); };
-  if (REPO) { var a = document.createElement("a"); a.className = "btn fill"; a.href = REPO; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Code on GitHub ↗"; $("repo").replaceWith(a); }
 
   CallingCard.render($("demo"), { name: "Volta Rae", role: "Filmmaker", company: "Volta Rae Films", phone: "", email: "", instagram: "voltaraefilms", website: "voltarae.com" }, { preview: true, credit: false });
 
